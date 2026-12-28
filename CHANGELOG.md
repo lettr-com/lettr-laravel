@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Configurable timeouts.** `lettr.timeout` (`LETTR_TIMEOUT`, default 30 seconds) and `lettr.connect_timeout` (`LETTR_CONNECT_TIMEOUT`, default 10 seconds) set how long API calls and Lettr mail wait for the API. Both must be greater than zero. The defaults are the values that were fixed before, and an already published `config/lettr.php` keeps working without the new keys.
+
+### Changed
+
+- `lettr/lettr-php` constraint moved from `^2.9.0` to `^2.10.0`, which adds `TimeoutConfig`.
+
 ## [2.9.0] - 2026-11-05
 
 Requires `lettr/lettr-php` ^2.9.0 and Laravel 10.25 or newer. Two groups of people should read the **Upgrading** section first: anyone who catches `RateLimitException` or runs bulk contact imports over 1000 contacts, and anyone still on Laravel 10 below 10.25. Everyone else gets bug fixes for `LettrMailable` and the `lettr:*` commands with nothing to change.

@@ -16,6 +16,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Timeouts
+    |--------------------------------------------------------------------------
+    |
+    | How long to wait for the Lettr API, in seconds. `timeout` covers one whole
+    | HTTP request, `connect_timeout` only opening the connection. Both must be
+    | greater than zero. A request that runs out of time throws a
+    | `Lettr\Exceptions\TransporterException`.
+    |
+    */
+
+    'timeout' => env('LETTR_TIMEOUT', 30),
+
+    'connect_timeout' => env('LETTR_CONNECT_TIMEOUT', 10),
+
+    /*
+    |--------------------------------------------------------------------------
     | Idempotent Sends
     |--------------------------------------------------------------------------
     |

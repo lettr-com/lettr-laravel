@@ -491,6 +491,10 @@ The published `config/lettr.php` file contains:
 return [
     'api_key' => env('LETTR_API_KEY'),
 
+    // Seconds to wait for the API: the whole request / opening the connection
+    'timeout' => env('LETTR_TIMEOUT', 30),
+    'connect_timeout' => env('LETTR_CONNECT_TIMEOUT', 10),
+
     'templates' => [
         'html_path' => resource_path('templates/lettr'),
         'blade_path' => resource_path('views/emails/lettr'),
