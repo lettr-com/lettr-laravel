@@ -30,7 +30,7 @@ class LettrServiceProvider extends ServiceProvider
     /**
      * The package version.
      */
-    public const VERSION = '2.9.0';
+    public const VERSION = '2.10.0';
 
     /**
      * Bootstrap any application services.
