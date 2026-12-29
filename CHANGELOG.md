@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-29
+
+Requires `lettr/lettr-php` ^2.10.0. Adds configurable request and connect timeouts. Nothing to change when upgrading: the defaults are the values that were fixed before.
+
 ### Added
 
 - **Configurable timeouts.** `lettr.timeout` (`LETTR_TIMEOUT`, default 30 seconds) and `lettr.connect_timeout` (`LETTR_CONNECT_TIMEOUT`, default 10 seconds) set how long API calls and Lettr mail wait for the API. Both must be greater than zero. The defaults are the values that were fixed before, and an already published `config/lettr.php` keeps working without the new keys.
