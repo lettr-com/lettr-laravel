@@ -23,6 +23,7 @@ use Lettr\Laravel\Support\CurrentQueueJob;
 use Lettr\Laravel\Support\IdempotencyKeyGenerator;
 use Lettr\Laravel\Transport\LettrTransportFactory;
 use Lettr\Lettr;
+use Lettr\TimeoutConfig;
 
 class LettrServiceProvider extends ServiceProvider
 {
@@ -104,7 +105,14 @@ class LettrServiceProvider extends ServiceProvider
                 throw ApiKeyIsMissing::create();
             }
 
-            return Lettr::client($apiKey, 'lettr-laravel/'.self::VERSION);
+            return Lettr::client(
+                $apiKey,
+                'lettr-laravel/'.self::VERSION,
+                timeout: new TimeoutConfig(
+                    timeout: (float) (config('lettr.timeout') ?? 30),
+                    connectTimeout: (float) (config('lettr.connect_timeout') ?? 10),
+                ),
+            );
         });
 
         $this->app->singleton('lettr', function (): LettrManager {
