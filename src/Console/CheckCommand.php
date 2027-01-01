@@ -93,7 +93,8 @@ class CheckCommand extends Command
 
         try {
             $authStatus = $this->lettr->health()->authCheck();
-            $this->printResult(true, 'API Key', "valid (team #{$authStatus->teamId})");
+            $region = $authStatus->region === null ? '' : ', '.strtoupper($authStatus->region);
+            $this->printResult(true, 'API Key', "valid (team #{$authStatus->teamId}{$region})");
 
             return true;
         } catch (LettrException) {
