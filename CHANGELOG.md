@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [2.11.0] - 2027-01-01
+
 Requires `lettr/lettr-php` ^2.11.0.
 
 ### Added
