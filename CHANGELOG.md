@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+Requires `lettr/lettr-php` ^2.11.0.
+
+### Added
+
+- **`lettr:check` shows the data region** of the account beside the team: `valid (team #42, EU)`. The region (`eu` or `us`) says where the team's mail is sent and received. Nothing is shown when the API does not return it.
+
 ## [2.10.0] - 2026-12-29
 
 Requires `lettr/lettr-php` ^2.10.0. Adds configurable request and connect timeouts. Nothing to change when upgrading: the defaults are the values that were fixed before.

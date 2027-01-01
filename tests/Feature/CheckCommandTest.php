@@ -17,9 +17,9 @@ beforeEach(function () {
     $this->app->instance('lettr', $lettrManager);
 });
 
-function authCheckResponse(int $teamId = 42): array
+function authCheckResponse(int $teamId = 42, ?string $region = null): array
 {
-    return ['team_id' => $teamId, 'timestamp' => '2025-01-01T00:00:00+00:00'];
+    return array_filter(['team_id' => $teamId, 'region' => $region, 'timestamp' => '2025-01-01T00:00:00+00:00']);
 }
 
 function domainsResponse(array $domains): array
@@ -60,6 +60,25 @@ it('passes all checks when everything is configured correctly', function () {
         ->expectsOutputToContain('lettr (default)')
         ->expectsOutputToContain('valid (team #42)')
         ->expectsOutputToContain('noreply@example.com');
+});
+
+it('shows the data region of the account beside the team', function () {
+    config()->set('mail.mailers.lettr', ['transport' => 'lettr']);
+    config()->set('mail.default', 'lettr');
+    config()->set('lettr.api_key', 'test-api-key');
+    config()->set('mail.from.address', 'noreply@example.com');
+
+    $this->transporter->shouldReceive('get')
+        ->with('auth/check')
+        ->andReturn(authCheckResponse(42, 'eu'));
+
+    $this->transporter->shouldReceive('get')
+        ->with('domains')
+        ->andReturn(domainsResponse([domainEntry('example.com')]));
+
+    $this->artisan(CheckCommand::class)
+        ->assertSuccessful()
+        ->expectsOutputToContain('valid (team #42, EU)');
 });
 
 it('fails when mailer is not registered', function () {
